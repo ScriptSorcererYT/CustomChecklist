@@ -1,0 +1,261 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #f2f3f7;
+    min-height: 100vh;
+}
+
+/* ---------- start screen ---------- */
+#startScreen {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+#startScreen h1 { color: #444; margin-bottom: 10px; }
+
+.bigBtn {
+    padding: 16px 32px;
+    font-size: 18px;
+    border-radius: 12px;
+    border: 2px solid rgb(153, 159, 184);
+    background: white;
+    cursor: pointer;
+}
+.bigBtn:hover { background: rgb(153, 159, 184); color: white; }
+
+/* ---------- app screen ---------- */
+#appScreen { display: none; }
+    .toolbar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 14px 20px;
+    background: white;
+    border-bottom: 1px solid #ddd;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.toolbar button {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid rgb(153, 159, 184);
+    background: white;
+    cursor: pointer;
+}
+
+.toolbar button.active {
+    background: rgb(153, 159, 184);
+    color: white;
+}
+
+.toolbar .spacer { flex: 1; }
+
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 30px;
+    justify-content: flex-start;
+}
+
+.entry-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.entry {
+    background-color: rgb(255, 255, 255);
+    width: 200px;
+    height: 300px;
+    border-width: 5px;
+    border-radius: 75px;
+    border-color: rgb(153, 159, 184);
+    border-style: solid;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 30px 20px;
+    text-align: center;
+    word-break: break-word;
+    cursor: none;
+}
+
+.entry-content {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+}
+
+.entry img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 60px;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+.entry.checked {
+    background-color: rgb(210, 245, 210);
+    border-color: rgb(60, 140, 60);
+}
+
+.entry.bounce {
+    animation: checkBounce 0.4s ease;
+}
+
+@keyframes checkBounce {
+    0%   { transform: translateY(0); }
+    30%  { transform: translateY(-18px); }
+    55%  { transform: translateY(0); }
+    75%  { transform: translateY(-7px); }
+    100% { transform: translateY(0); }
+}
+
+.checkBox {
+    margin-top: 16px;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border: 2px solid rgb(153, 159, 184);
+    border-radius: 8px;
+    background: white;
+    cursor: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    line-height: 1;
+    color: rgb(60, 140, 60);
+    padding: 0;
+}
+
+.checkBox.checked {
+    border-color: rgb(60, 140, 60);
+    background: rgb(230, 250, 230);
+}
+
+.entry.add-entry {
+    cursor: pointer;
+    font-size: 80px;
+    color: rgb(153, 159, 184);
+    background: white;
+    user-select: none;
+}
+
+.entry.add-entry:hover { background: #f0f1f6; }
+
+.entry-controls button {
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 1px solid rgb(153, 159, 184);
+    background: white;
+    cursor: pointer;
+}
+
+.entry-controls button:hover { background: rgb(153, 159, 184); color: white; }
+
+/* ---------- overlay / modal ---------- */
+
+#overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+}
+
+.modal {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    width: 340px;
+    max-width: 90vw;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.modal h2 { margin: 0 0 4px 0; font-size: 18px; }
+
+.typeSelect { display: flex; gap: 10px; }
+
+.typeSelect button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid rgb(153, 159, 184);
+    background: white;
+    cursor: pointer;
+}
+
+.typeSelect button.active {
+    background: rgb(153, 159, 184);
+    color: white;
+}
+
+.modal textarea {
+    width: 100%;
+    min-height: 90px;
+    resize: vertical;
+    font-family: inherit;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.modal input[type="file"] { width: 100%; }
+
+.modal .previewBox {
+    width: 100%;
+    height: 150px;
+    border: 1px dashed #ccc;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #999;
+    font-size: 13px;
+}
+
+.modal .previewBox img { max-width: 100%; max-height: 100%; object-fit: contain; image-rendering: pixelated; image-rendering: -moz-crisp-edges; image-rendering: crisp-edges; }
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 6px;
+}
+
+.modal-actions button {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid rgb(153, 159, 184);
+    background: white;
+    cursor: pointer;
+}
+
+.modal-actions button.primary { background: rgb(153, 159, 184); color: white; }
+
+.modal-actions button.danger { border-color: #c33; color: #c33; }
+
+.modal-actions button.danger:hover { background: #c33; color: white; }
